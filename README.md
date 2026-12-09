@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/homeautomatorza/ESPHome-Modules/wiki/changelog"><img src="https://img.shields.io/badge/version-2026.0.0-success.svg" alt="Version 2026.0.0"></a>
-  <a href="https://esphome.io/"><img src="https://img.shields.io/badge/ESPHome-2026.9.0_+-19BCF2.svg" alt="ESPHome 2026.9.0 or newer"></a>
+  <a href="https://esphome.io/"><img src="https://img.shields.io/badge/ESPHome_tested_beta-2026.12.0b2-19BCF2.svg" alt="ESPHome tested beta 2026.12.0b2"></a>
   <a href="https://www.home-assistant.io/"><img src="https://img.shields.io/badge/Home_Assistant-2026.0.0_+-00C9FF.svg" alt="Home Assistant 2026.0.0 or newer"></a>
   <br>
   <img src="https://img.shields.io/github/license/homeautomatorza/ESPHome-Modules" alt="GitHub license">
@@ -33,9 +33,15 @@
 >
 ><img src="https://img.shields.io/github/last-commit/homeautomatorza/ESPHome-Modules/dev" alt="Last commit on dev">
 >
-> I have tested all the project recipes against ESPHome 2026.10 and have
-> not found any obvious issues. If you find one, please open an issue so I can
-> look into it. Many thanks.
+> **Beta update, 2026-12-09:** The development environment now uses ESPHome
+> `2026.12.0b2`. Nine board configurations passed configuration validation on
+> this beta. I tested the new **Connected Channel** Wi-Fi diagnostic on an
+> ESP32-C3 Super Mini and signed it off for `2026.12.0b2`.
+>
+> These checks cover the board test configurations and that C3 hardware result;
+> they do not establish beta compatibility for every module or recipe.
+> The earlier recipe-wide checks were against ESPHome 2026.10.
+> See the [changelog](CHANGELOG.md) for the changes and validation scope.
 
 
 > [!IMPORTANT]

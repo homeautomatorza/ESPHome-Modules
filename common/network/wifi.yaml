@@ -16,14 +16,15 @@
 #   - interval automations
 # ------------------------------------------------------------------------------
 # Author: Pascal Parent
-# Company: Home Automator (ZA)
+# Organisation: Home Automator (ZA)
 # Web: https://www.youtube.com/@homeautomatorza
 # Source: https://github.com/homeautomatorza/ESPHome-Modules/blob/dev/common/network/wifi.yaml
-# Version: 2026.0.1
+# Version: 2026.0.2
 # Licence: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
 # Reference: https://esphome.io/components/globals.html
 # Reference: https://esphome.io/components/captive_portal.html
 # Reference: https://esphome.io/components/sensor/index.html
+# Reference: https://esphome.io/components/sensor/wifi_info/
 # Reference: https://esphome.io/components/sensor/wifi_signal.html
 # Reference: https://esphome.io/components/sensor/copy.html
 # Reference: https://esphome.io/components/text_sensor/index.html
@@ -55,14 +56,18 @@
 # Globals
 # ------------------------------------------------------------------------------
 # Compatibility:
-#     - Minimum ESPHome: 2026.6.0
-#     - Recommended ESPHome: 2026.7.3 or newer
+#     - Minimum ESPHome: 2026.12.0b2 (this revision baseline)
+#     - Recommended ESPHome: 2026.12.0b2 (tested)
 #     - Config validated: ESPHome 2026.7.3
 #     - Compile validated: ESPHome 2026.7.3
 #     - Hardware validated: Room Sense Basic validation device, 2026-08-02
 #     - Human-readable signal labels reviewed: 2026-08-16
 #     - Human-readable signal labels revalidated: OTA reinstall, 2026-08-16
-#     - Validation status: Hardware validated
+#     - Connected Channel: config validated on ESPHome 2026.12.0b2;
+#       C3 Super Mini hardware result confirmed and signed off by Pascal,
+#       2026-12-09. Other boards and reconnection tests not claimed.
+#     - Validation status: Historical baseline plus Connected Channel approval
+#       on ESPHome 2026.12.0b2; see wiki/common/network/wifi.md
 ################################################################################
 globals: ##to set default reboot behavior
   - id: ${device_internal_name}_wifi_connection
@@ -89,6 +94,18 @@ captive_portal:
 # Sensors
 ################################################################################
 sensor:
+
+  - platform: wifi_info
+    channel:
+      id: ${device_internal_name}_wifi_connected_channel
+      name: Connected Channel
+      icon: mdi:wifi
+      entity_category: diagnostic
+      disabled_by_default: true
+      web_server:
+        sorting_weight: 3
+        sorting_group_id: wifi_group
+
   - platform: wifi_signal
     id: ${device_internal_name}_wifi_signal_db
     name: WiFi Signal dBm
