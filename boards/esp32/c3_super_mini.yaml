@@ -1,72 +1,24 @@
 ################################################################################
 # Espressif ESP32 C3 Super Mini v1
 ################################################################################
-# Usage:
-#   Add the following code to the packages section in the device file
+# Author: Pascal Parent
+# Organisation: Home Automator (ZA)
+# Web: https://www.youtube.com/@homeautomatorza
+# Source: https://github.com/homeautomatorza/ESPHome-Modules/blob/dev/boards/esp32/c3_super_mini.yaml
+# Wiki: https://github.com/homeautomatorza/ESPHome-Modules/wiki/boards-esp32-c3_super_mini
+# Wiki source (draft): ../../wiki/boards/esp32/c3_super_mini.md
+# Version: 2026.0.1
+# Wi-Fi base validation: PASS; ESPHome 2026.12.0b2; approved by Pascal,
+# 2026-12-09. Physical C3 boot, Wi-Fi and base diagnostics confirmed.
+# Licence: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
 # ------------------------------------------------------------------------------
+# Usage (device YAML at the framework root):
 # packages:
 #   board: !include boards/esp32/c3_super_mini.yaml
 # ------------------------------------------------------------------------------
-# This package exposes:
-#   - ESP32 board/platform configuration
-#   - status LED configuration
-#   - I2C bus configuration
-#   - UART bus configuration
-#   - SPI bus configuration
-#   - sensor entities
-#   - text sensor entities
-# ------------------------------------------------------------------------------
-# Author: Pascal Parent
-# Company: Home Automator (ZA)
-# Web: https://www.youtube.com/@homeautomatorza
-# Source: https://github.com/homeautomatorza/ESPHome-Modules/blob/dev/boards/esp32/c3_super_mini.yaml
-# Version: 2026.0.1b
-# Licence: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
-# Reference: https://esphome.io/components/esp32.html
-# Reference: https://esphome.io/components/status_led.html
-# Reference: https://esphome.io/components/i2c.html
-# Reference: https://esphome.io/components/uart.html
-# Reference: https://esphome.io/components/spi.html
-# Reference: https://esphome.io/components/sensor/index.html
-# Reference: https://esphome.io/components/sensor/internal_temperature.html
-# Reference: https://esphome.io/components/sensor/template.html
-# Reference: https://esphome.io/components/text_sensor/index.html
-# Reference: https://esphome.io/components/text_sensor/template.html
-# Reference: https://www.espboards.dev/esp32/esp32-c3-super-mini/
-# ------------------------------------------------------------------------------
-# Notes:
-#     - Warning, this board does not use standard I2C and UART GPIO due to LED conflict!
-#     - UART TX uses GPIO21 and RX uses GPIO20.
-#     - GPIO10 is assigned to I2C SCL when the default bus is retained.
-# ------------------------------------------------------------------------------
-# Compatibility:
-#     - Minimum ESPHome: 2026.6.0
-#     - Recommended ESPHome: 2026.9.1 or newer
-#     - Config validated: Tank Sense Basic promotion candidate, ESPHome
-#       2026.9.1, 2026-10-09; UART overridden to 9600 baud, SPI/LED removed
-#     - Compile validated: Running Tank Sense Basic ESPHome 2026.10.0b2
-#       firmware reported on 2026-10-09; exact build output not supplied
-#     - Hardware validated: Tank Sense Basic prototype reported complete on
-#       2026-10-09. UART RX on GPIO20, MCU temperature and Board Model observed.
-#     - Validation status: Beta; shared defaults not all tested in this project.
-#       UART TX and SPI were not exercised; LED remains deferred. No I2C
-#       peripherals attached. Earlier Room Sense Basic evidence dates to
-#       2026-08-02 and predates this revision.
-# ------------------------------------------------------------------------------
-# Spec:
-#     - ESP32C3FN4 RISC-V 32-bit Single Core (160 MHz)
-#     - 2.4 GHz (802.11ax b/g/n)
-#     - Bluetooth 5 module
-#     - 400KB SRAM
-#     - 384KB ROM
-#     - 4 MB Flash
-#     - 1 × I2C
-#     - 1 × I2S
-#     - 1 x SPI
-#     - 2 x UART
-#     - 4 × 12-bit SAR ADC
-#     - 1 x LED
-#     - 1 x Internal Temperature Sensor
+# Wiring: I2C SDA GPIO9 / SCL GPIO10; onboard LED GPIO8.
+# GPIO9 is a BOOT/strapping pin; check reset-time loading before wiring.
+# UART RX GPIO20 / TX GPIO21; TX correction is awaiting validation.
 # ------------------------------------------------------------------------------
 # WARNING:
 # This code carries an "It works on my setup" disclaimer.
@@ -82,11 +34,11 @@ esp32:
     #version: 5.4.2
     sdkconfig_options:
       CONFIG_ESPTOOLPY_FLASHSIZE_4MB: y # Ensures a 4MB flash size
-      CONFIG_ENABLE_WIFI_STATION: y     # Ensures the WiFi is up
-      CONFIG_USE_MINIMAL_MDNS: y
+      CONFIG_ENABLE_WIFI_STATION: y     # CHIP/Matter option; effect in this ESPHome build unverified
+      CONFIG_USE_MINIMAL_MDNS: y       # CHIP/Matter option; effect in this ESPHome build unverified
 
 # Internal LEDs
-# Note: disable if the project does not use the onboard status LED
+# I2C uses GPIO9/GPIO10, leaving GPIO8 for the onboard LED.
 status_led:
   id: ${device_internal_name}_status_led
   pin:
@@ -129,7 +81,7 @@ sensor:
 
   - platform: template
     id: ${device_internal_name}_internal_temperature_f
-    name: Internal Temperature Temperature (F)
+    name: Internal Temperature (F)
     icon: mdi:temperature-fahrenheit
     unit_of_measurement: °F
     lambda: return id(${device_internal_name}_internal_temperature).state * 9/5+32;

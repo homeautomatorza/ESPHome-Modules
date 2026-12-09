@@ -2,72 +2,28 @@
 # Espressif ESP32 S3 Super Mini v1
 ################################################################################
 # Author: Pascal Parent
+# Organisation: Home Automator (ZA)
 # Web: https://www.youtube.com/@homeautomatorza
 # Source: https://github.com/homeautomatorza/ESPHome-Modules/blob/dev/boards/esp32/s3_super_mini.yaml
-# Version: 2026.0.0b
+# Wiki: https://github.com/homeautomatorza/ESPHome-Modules/wiki/boards-esp32-s3_super_mini
+# Wiki source (draft): ../../wiki/boards/esp32/s3_super_mini.md
+# Version: 2026.0.1
+# Wi-Fi base validation: PASS; ESPHome 2026.12.0b2; tested by Pascal,
+# 2026-12-09. Physical S3 boot/Wi-Fi/web confirmed; 2048 KB PSRAM detected.
+# Fahrenheit display alignment remains a separate diagnostic follow-up.
 # Licence: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
 # ------------------------------------------------------------------------------
-# WARNING:
-# This code carries a "It works on my setup" disclaimer!
-# Meaning that it works on my setup but it may not work on yours.
-# Use at your own risk.
-# ------------------------------------------------------------------------------
-# Specifications:
-#     - ESP32-S3 (QFN56) revision v0.2
-#     - Dual-core Xtensa® LX7, 240MHz max CPU frequency
-#     - 2.4 GHz Wi­Fi 6 (802.11 b/g/n)
-#     - Bluetooth (LE) 5 module
-#     - 512 KB SRAM
-#     - 2 MB embedded PSRAM (AP Memory 3.3 V)
-#     - 384 KB ROM
-#     - 4 MB embedded Flash (XMC)
-#     - 1 × I2C
-#     - 1 x SPI
-#     - 2 x UART
-#     - 4 × 12-bit SAR ADC
-#     - 1 x LED
-#     - 1 x RGB LED
-#     - 1 x Internal Temperature Sensor
-# ------------------------------------------------------------------------------
-# References:
-#     - https://www.espboards.dev/esp32/esp32-s3-super-mini/
-#     - https://esphome.io/components/esp32.html
-#     - https://esphome.io/components/light/index.html
-#     - https://esphome.io/components/light/esp32_rmt_led_strip.html
-#     - https://esphome.io/components/i2c.html
-#     - https://esphome.io/components/uart.html
-#     - https://esphome.io/components/spi.html
-#     - https://esphome.io/components/sensor/index.html
-#     - https://esphome.io/components/sensor/internal_temperature.html
-#     - https://esphome.io/components/sensor/template.html
-# ------------------------------------------------------------------------------
-# Usage:
-#   Add the following code to package section in the device file
-#
+# Usage (device YAML at the framework root):
 # packages:
 #   board: !include boards/esp32/s3_super_mini.yaml
 # ------------------------------------------------------------------------------
-# This package exposes:
-#   - ESP32 board/platform configuration
-#   - light entities
-#   - I2C bus configuration
-#   - UART bus configuration
-#   - SPI bus configuration
-#   - sensor entities
+# RGB LED and UART RX both use GPIO48; override RX or omit that bus.
+# The recorded recipe disables I2C/UART/SPI; see wiki validation scope.
 # ------------------------------------------------------------------------------
-# Notes:
-#     - Compiled OK.
-#     - Physical boot tested OK.
-#     - WiFi captive portal visible.
-#     - Network join not yet tested.
-#     - See the ESPBoards reference for all pin definitions.
-#     - Bug on RGB LED.
-#     - GPIO 8 = PWM output.
-#     - GPIO 9 = ADC input.
-#     - GPIO 10 = DAC output.
-#     - UART bus0 uses GPIO 35 TX and GPIO 48 RX.
-#     - The balance of the pins are at the bottom and are pogo type.
-#     - Includes a battery charging port.
+# WARNING:
+# This code carries an "It works on my setup" disclaimer.
+# Meaning that it works on my setup but it may not work on yours.
+# Use at your own risk.
 ################################################################################
 esp32:
   board: esp32-s3-devkitc-1
@@ -88,12 +44,17 @@ light:
     name: Onboard RGB LED
     icon: mdi:led-outline
     channel_colors: GRB
-    pin: GPIO8
+    pin: GPIO48
     num_leds: 1
     restore_mode: ALWAYS_OFF
     chipset: ws2812
     entity_category: config
     disabled_by_default: true
+
+psram:
+  mode: quad
+  speed: 40MHz
+  ignore_not_found: true
 
 # I2C settings
 i2c:

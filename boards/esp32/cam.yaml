@@ -1,0 +1,74 @@
+################################################################################
+# AI-Thinker ESP32-CAM — validated base configuration
+################################################################################
+# Author: Pascal Parent
+# Organisation: Home Automator (ZA)
+# Web: https://www.youtube.com/@homeautomatorza
+# Source: https://github.com/homeautomatorza/ESPHome-Modules/blob/dev/boards/esp32/cam.yaml
+# Wiki: https://github.com/homeautomatorza/ESPHome-Modules/wiki/boards-esp32-cam
+# Version: 2026.0.1
+# Licence: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+# Usage (device YAML at framework root):
+# packages:
+#   board: !include boards/esp32/cam.yaml
+# GPIO0 is camera XCLK/boot strap; release download bridge after flashing.
+# GPIO4 flash shares SD wiring; SD is disabled. GPIO16/17 are reserved for PSRAM.
+# Flash is manual and ALWAYS_OFF at boot; use short illumination periods.
+# Scope: Wi-Fi/web base passed on ESPHome 2026.12.0b2, 2026-12-09.
+# WARNING:
+# This code carries an "It works on my setup" disclaimer.
+# Meaning that it works on my setup but it may not work on yours.
+# Use at your own risk.
+################################################################################
+esp32:
+  board: esp32cam
+  variant: esp32
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+psram:
+  mode: quad
+  speed: 40MHz
+
+i2c:
+  - id: ${device_internal_name}_camera_i2c
+    sda: GPIO26
+    scl: GPIO27
+    scan: false  # Dedicated camera control bus; no expansion scan.
+
+sensor:
+  - platform: internal_temperature
+    id: ${device_internal_name}_internal_temperature
+    name: Internal Temperature
+    update_interval: ${device_sampling_time}
+    entity_category: diagnostic
+
+esp32_camera:
+  name: Camera
+  id: ${device_internal_name}_camera
+  external_clock:
+    pin: GPIO0
+    frequency: 20MHz
+  i2c_id: ${device_internal_name}_camera_i2c
+  data_pins: [GPIO5, GPIO18, GPIO19, GPIO21, GPIO36, GPIO39, GPIO34, GPIO35]
+  vsync_pin: GPIO25
+  href_pin: GPIO23
+  pixel_clock_pin: GPIO22
+  power_down_pin: GPIO32
+  resolution: 800x600
+  jpeg_quality: 10
+  max_framerate: 5 fps
+
+output:
+  - platform: gpio
+    pin: GPIO4
+    id: ${device_internal_name}_flash_pin
+
+light:
+  - platform: binary
+    id: ${device_internal_name}_flash
+    name: Flashlight
+    output: ${device_internal_name}_flash_pin
+    restore_mode: ALWAYS_OFF
+    entity_category: config

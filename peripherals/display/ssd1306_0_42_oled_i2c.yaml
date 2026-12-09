@@ -1,0 +1,44 @@
+# SSD1306 72x40 OLED diagnostic pattern
+# Author: Pascal Parent and Alfred Pennyworth
+# Organisation: Home Automator (ZA)
+# Web: https://www.youtube.com/@homeautomatorza
+# Source: https://github.com/homeautomatorza/ESPHome-Modules/blob/dev/peripherals/display/ssd1306_0_42_oled_i2c.yaml
+# Wiki: https://github.com/homeautomatorza/ESPHome-Modules/wiki/peripherals-display-ssd1306_0_42_oled_i2c
+# Version: 2026.0.1
+# Licence: CC0 1.0
+# Requires the board OLED I2C ID; no external font dependency.
+# Minimum ESPHome: 2026.12.0b2
+# Recommended ESPHome: 2026.12.0b2
+# Config validated: 2026.12.0b2, 2026-12-09
+# Compile validated: installed firmware confirmed in physical test, 2026-12-09
+# Hardware validated: C3 OLED visible cycling patterns; 2026-12-09
+# Validation status: PASS for described scope; publication approved by Pascal
+# WARNING:
+# This code carries an "It works on my setup" disclaimer.
+# Meaning that it works on my setup but it may not work on yours.
+# Use at your own risk.
+display:
+  - platform: ssd1306_i2c
+    model: SSD1306 72x40
+    id: ${device_internal_name}_display
+    i2c_id: ${device_internal_name}_i2c
+    address: 0x3C
+    contrast: 100%
+    update_interval: 1s
+    lambda: |-
+      // Six-second pages: all off, all on, edge/crosshair, moving checkerboard.
+      const uint32_t seconds = millis() / 1000;
+      const int page = (seconds / 6) % 4;
+      if (page == 1) {
+        it.filled_rectangle(0, 0, 72, 40);
+      } else if (page == 2) {
+        it.rectangle(0, 0, 72, 40);
+        it.line(0, 0, 71, 39);
+        it.line(71, 0, 0, 39);
+        it.rectangle(31, 15, 10, 10);
+      } else if (page == 3) {
+        for (int y = 0; y < 40; y += 8)
+          for (int x = 0; x < 72; x += 8)
+            if (((x / 8 + y / 8 + seconds) & 1) == 0)
+              it.filled_rectangle(x, y, 8, 8);
+      }

@@ -1,0 +1,31 @@
+# ESP8266 optional chip voltage diagnostic
+# Author: Pascal Parent and Alfred Pennyworth
+# Organisation: Home Automator (ZA)
+# Web: https://www.youtube.com/@homeautomatorza
+# Source: https://github.com/homeautomatorza/ESPHome-Modules/blob/dev/common/core/esp8266_vcc.yaml
+# Wiki: https://github.com/homeautomatorza/ESPHome-Modules/wiki/common-core-esp8266_vcc
+# Version: 2026.0.1
+# Licence: CC0 1.0
+# Leave A0 unconnected. Reports chip supply, not USB or battery voltage.
+# Minimum ESPHome: 2026.12.0b2
+# Recommended ESPHome: 2026.12.0b2
+# Config validated: 2026.12.0b2, 2026-12-09
+# Compile validated: installed firmware confirmed in physical test, 2026-12-09
+# Hardware validated: D1 Mini and Pro voltage reporting, accuracy unverified; 2026-12-09
+# Validation status: PASS for described scope; publication approved by Pascal
+# WARNING:
+# This code carries an "It works on my setup" disclaimer.
+# Meaning that it works on my setup but it may not work on yours.
+# Use at your own risk.
+sensor:
+  - platform: adc
+    id: ${device_internal_name}_chip_voltage
+    pin: VCC
+    name: Chip Voltage
+    icon: mdi:flash
+    unit_of_measurement: V
+    device_class: voltage
+    state_class: measurement
+    update_interval: ${device_sampling_time}
+    entity_category: diagnostic
+    disabled_by_default: true

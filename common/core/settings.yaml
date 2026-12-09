@@ -25,7 +25,7 @@
 # Organisation: Home Automator (ZA)
 # Web: https://www.youtube.com/@homeautomatorza
 # Source: https://github.com/homeautomatorza/ESPHome-Modules/blob/dev/common/core/settings.yaml
-# Version: 2026.0.1b
+# Version: 2026.0.2b
 # Licence: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
 # Reference: https://esphome.io/components/esphome.html
 # Reference: https://esphome.io/components/logger.html
@@ -54,7 +54,8 @@
 #   - Recommended ESPHome: 2026.12.0b2 (beta baseline)
 #   - Config validated: ESPHome 2026.7.3 historical baseline; 2026.12.0b2
 #     C3 configuration and redacted storage checked with synthetic credentials.
-#   - Compile validated: ESPHome 2026.7.3
+#   - Compile validated: ESPHome 2026.7.3 historical; 2026.12.0b2 fleet
+#     builds with redacted storage and explicit local credential bindings.
 #   - Hardware validated: Room Sense Basic validation device, 2026-08-02
 #   - Validation status: Beta/dev approved by Pascal, 2026-12-09.
 #     C3 physical YAML recovery passed with private include_secrets: true;

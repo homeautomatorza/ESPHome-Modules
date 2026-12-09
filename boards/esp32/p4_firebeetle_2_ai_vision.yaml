@@ -1,105 +1,26 @@
 ################################################################################
 # DFRobot FireBeetle 2 ESP32-P4 AI Vision Board
 ################################################################################
-# Usage:
-#   Add the following code to the packages section in the device file
+# Author: Pascal Parent
+# Organisation: Home Automator (ZA)
+# Web: https://www.youtube.com/@homeautomatorza
+# Source: https://github.com/homeautomatorza/ESPHome-Modules/blob/dev/boards/esp32/p4_firebeetle_2_ai_vision.yaml
+# Wiki: https://github.com/homeautomatorza/ESPHome-Modules/wiki/boards-esp32-p4_firebeetle_2_ai_vision
+# Wiki source (draft): ../../wiki/boards/esp32/p4_firebeetle_2_ai_vision.md
+# Version: 2026.0.2b
+# Hardware validation: 2026.12.0b2, 2026-12-09; boot/hosted Wi-Fi/web PASS.
+# PSRAM detected: 32 MB. Hosted coprocessor version mismatch remains open.
+# This test excludes audio, camera, display, Bluetooth and expansion buses.
+# Licence: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
 # ------------------------------------------------------------------------------
+# Usage (device YAML at the framework root):
 # packages:
 #   board: !include boards/esp32/p4_firebeetle_2_ai_vision.yaml
 # ------------------------------------------------------------------------------
-# This package exposes:
-#   - ESP32-P4 board/platform configuration
-#   - status LED configuration
-#   - I2C bus configuration
-#   - UART bus configuration
-#   - SPI bus configuration
-#   - 32 MB PSRAM
-#   - hosted ESP32-C6 SDIO wireless link
-#   - onboard PDM microphone with software enable switch
-# ------------------------------------------------------------------------------
-# Author: Pascal Parent
-# Company: Home Automator (ZA)
-# Web: https://www.youtube.com/@homeautomatorza
-# Source: https://github.com/homeautomatorza/ESPHome-Modules/blob/dev/boards/esp32/p4_firebeetle_2_ai_vision.yaml
-# Version: 2026.0.1b
-# Licence: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
-# Reference: https://wiki.dfrobot.com/dfr1172/
-# Reference: https://www.dfrobot.com/product-2915.html
-# Reference: https://esphome.io/components/esp32.html
-# Reference: https://esphome.io/components/esp32_hosted.html
-# Reference: https://esphome.io/components/i2c.html
-# Reference: https://esphome.io/components/i2s_audio.html
-# Reference: https://esphome.io/components/microphone/i2s_audio.html
-# Reference: https://esphome.io/components/psram.html
-# Reference: https://esphome.io/components/sensor/sound_level.html
-# Reference: https://esphome.io/components/uart.html
-# Reference: https://esphome.io/components/spi.html
-# Reference: https://esphome.io/components/status_led.html
-# ------------------------------------------------------------------------------
-# Notes:
-#     - This is the practical public board package for the FireBeetle 2 ESP32-P4
-#       AI Vision Board.
-#     - ESP32-P4 does not include native Wi-Fi or Bluetooth. Wi-Fi support
-#       depends on the onboard ESP32-C6 co-processor and ESP-Hosted firmware.
-#     - Bluetooth is intentionally not enabled in this package. ESP-Hosted BLE
-#       rendered web entities during bring-up, but caused a repeatable runtime
-#       crash loop on the tested board.
-#     - Pascal's first hardware sample reports ESP-ROM esp32p4-eco2. This file
-#       enables ESPHome's ESP32-P4 engineering-sample handling for that hardware.
-#     - The onboard PDM microphone is enabled by default and exposes relative
-#       RMS/peak sound-level indicators plus a software enable switch. If a
-#       project does not need the microphone, remove or comment out the I2S
-#       Audio Bus, Onboard PDM Microphone, Audio State, Audio Control, and Sound
-#       Level Sensors sections together.
-#     - MIPI CSI and MIPI DSI hardware are present on the board but not exposed
-#       by this package yet.
-#     - DFRobot exposes TX/RX on GPIO37/GPIO38. ESPHome warns that these are
-#       strapping pins, so avoid external pull-up/down circuits on that UART.
-#     - SPI pins use the header pinout labels: MI=GPIO30, MO=GPIO29, SCK=GPIO28.
-#       Confirm these on hardware before marking the SPI bus hardware validated.
-#     - ESP-IDF is intentionally not pinned. ESPHome selects the supported
-#       framework version for the installed ESPHome release.
-# ------------------------------------------------------------------------------
-# Compatibility:
-#     - Minimum ESPHome: 2026.7.3
-#     - Recommended ESPHome: 2026.8.x beta or newer
-#     - Config validated: ESPHome 2026.7.3 local CLI, 2026-08-24
-#     - Compile validated: ESPHome 2026.7.3 local CLI, 2026-08-24
-#     - Hardware validated: ESPHome 2026.8.0 serial upload, serial log,
-#       and web checks for P4 core, PSRAM, hosted C6 Wi-Fi/network
-#       stack, and onboard PDM microphone, 2026-08-24
-#     - Validation status: Beta hardware-validated for
-#       core/network/audio bring-up. Bluetooth is excluded until hosted
-#       C6 BLE runtime support is stable on this board.
-# ------------------------------------------------------------------------------
-# Spec:
-#     - ESP32-P4R32 RISC-V processor
-#     - 16 MB flash
-#     - 1 x onboard LED
-#     - onboard ESP32-C6 co-processor for hosted Wi-Fi
-#     - 32 MB PSRAM
-#     - onboard PDM microphone
-# ------------------------------------------------------------------------------
-# Confirmed onboard pins:
-#     - LED: GPIO3
-#     - BOOT: GPIO35
-#     - I2C SDA: GPIO7
-#     - I2C SCL: GPIO8
-#     - UART TX: GPIO37
-#     - UART RX: GPIO38
-#     - SPI SCK: GPIO28
-#     - SPI MOSI: GPIO29
-#     - SPI MISO: GPIO30
-#     - ESP32-C6 SDIO D0: GPIO14
-#     - ESP32-C6 SDIO D1: GPIO15
-#     - ESP32-C6 SDIO D2: GPIO16
-#     - ESP32-C6 SDIO D3: GPIO17
-#     - ESP32-C6 SDIO CLK: GPIO18
-#     - ESP32-C6 SDIO CMD: GPIO19
-#     - ESP32-C6 EN: GPIO54
-#     - ESP32-C6 WAKEUP: GPIO6
-#     - PDM microphone CLK: GPIO12
-#     - PDM microphone DATA: GPIO9
+# Wi-Fi requires the onboard ESP32-C6 and matching ESP-Hosted firmware.
+# GPIO37/GPIO38 UART are strapping pins; avoid external pull-up/down loads.
+# Engineering-sample handling is enabled for the tested P4 hardware.
+# Bluetooth is excluded; the onboard microphone is enabled by default.
 # ------------------------------------------------------------------------------
 # WARNING:
 # This code carries an "It works on my setup" disclaimer.

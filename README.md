@@ -35,11 +35,26 @@
 >
 > **Beta update, 2026-12-09:** The development environment now uses ESPHome
 > `2026.12.0b2`. Nine board configurations passed configuration validation on
-> this beta. I tested the new **Connected Channel** Wi-Fi diagnostic on an
+> this beta; ESP32-E N16R2 and five additional board configurations subsequently
+> passed schema checks.
+> I tested the new **Connected Channel** Wi-Fi diagnostic on an
 > ESP32-C3 Super Mini and signed it off for `2026.12.0b2`.
 >
-> These checks cover the board test configurations and that C3 hardware result;
-> they do not establish beta compatibility for every module or recipe.
+> Subsequent physical boot, Wi-Fi and web/base checks passed on C3/C6/S3 Super
+> Mini, C2 Devkit Mini, and C5/C6/S3/P4 and ESP32-E N16R2 FireBeetle 2.
+> C3 Mini OLED also passed Wi-Fi/web and visible cycling display-pattern tests.
+> ESP32 D1 Mini passed boot, Wi-Fi and web/base diagnostics. The revised
+> ESP8266 D1 Mini and Mini Pro also passed Wi-Fi/web, Board Model and
+> chip-voltage reporting. The Mini additionally passed an encrypted API
+> handshake; the Pro handshake remains untested. Voltage accuracy remains
+> unverified.
+> The S3 Super Mini has an open temperature
+> display synchronisation follow-up; the P4 has an open hosted coprocessor
+> version-mismatch follow-up. ESP32-CAM also passed Wi-Fi/web base, manual
+> flashlight and basic encrypted API camera capture checks; intermittently
+> invalid temperature readings remain open. WT32-ETH01 hardware checks remain
+> pending. These results do not establish beta compatibility for every module
+> or recipe, or validate unused board interfaces.
 > The earlier recipe-wide checks were against ESPHome 2026.10.
 > Shared settings also store a redacted YAML recovery copy. Keep a separate
 > backup of the API key needed to retrieve it.

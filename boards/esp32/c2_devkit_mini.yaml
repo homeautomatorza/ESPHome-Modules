@@ -1,0 +1,27 @@
+################################################################################
+# C2 Devkit Mini — validated base configuration
+################################################################################
+# Author: Pascal Parent
+# Organisation: Home Automator (ZA)
+# Web: https://www.youtube.com/@homeautomatorza
+# Source: https://github.com/homeautomatorza/ESPHome-Modules/blob/dev/boards/esp32/c2_devkit_mini.yaml
+# Wiki: https://github.com/homeautomatorza/ESPHome-Modules/wiki/boards-esp32-c2_devkit_mini
+# Version: 2026.0.1
+# Licence: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+# Usage (device YAML at framework root):
+# packages:
+#   board: !include boards/esp32/c2_devkit_mini.yaml
+# No expansion buses or LED defaults are assigned by this tested base package.
+# Scope: Wi-Fi/web base passed on ESPHome 2026.12.0b2, 2026-12-09.
+# WARNING:
+# This code carries an "It works on my setup" disclaimer.
+# Meaning that it works on my setup but it may not work on yours.
+# Use at your own risk.
+################################################################################
+esp32:
+  variant: esp32c2
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+    sdkconfig_options:
+      CONFIG_XTAL_FREQ_26: y
