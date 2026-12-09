@@ -15,21 +15,23 @@
 #   - safe mode configuration
 #   - mDNS configuration
 #   - network stack configuration
+#   - stored YAML recovery with secrets excluded and encrypted API access
 #   - binary sensor entities
 #   - text sensor entities
 #   - button entities
 #   - switch entities
 # ------------------------------------------------------------------------------
 # Author: Pascal Parent
-# Company: Home Automator (ZA)
+# Organisation: Home Automator (ZA)
 # Web: https://www.youtube.com/@homeautomatorza
 # Source: https://github.com/homeautomatorza/ESPHome-Modules/blob/dev/common/core/settings.yaml
-# Version: 2026.0.0
+# Version: 2026.0.1b
 # Licence: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
 # Reference: https://esphome.io/components/esphome.html
 # Reference: https://esphome.io/components/logger.html
 # Reference: https://esphome.io/components/api.html
 # Reference: https://esphome.io/components/ota.html
+# Reference: https://esphome.io/components/store_yaml/
 # Reference: https://esphome.io/components/safe_mode.html
 # Reference: https://esphome.io/components/mdns.html
 # Reference: https://esphome.io/components/network.html
@@ -48,12 +50,15 @@
 #   - device_sampling_time
 # ------------------------------------------------------------------------------
 # Compatibility:
-#   - Minimum ESPHome: 2026.6.0
-#   - Recommended ESPHome: 2026.7.3 or newer
-#   - Config validated: ESPHome 2026.7.3
+#   - Minimum ESPHome: 2026.12.0b2 (store_yaml revision)
+#   - Recommended ESPHome: 2026.12.0b2 (beta baseline)
+#   - Config validated: ESPHome 2026.7.3 historical baseline; 2026.12.0b2
+#     C3 configuration and redacted storage checked with synthetic credentials.
 #   - Compile validated: ESPHome 2026.7.3
 #   - Hardware validated: Room Sense Basic validation device, 2026-08-02
-#   - Validation status: Hardware validated
+#   - Validation status: Beta/dev approved by Pascal, 2026-12-09.
+#     C3 physical YAML recovery passed with private include_secrets: true;
+#     this public redacted profile is not yet physically recovery-tested.
 #   - This shared package enforces the project baseline with min_version.
 ################################################################################
 # WARNING:
@@ -65,7 +70,7 @@
 esphome:
   name: ${device_wifi_name}
   friendly_name: ${device_friendly_name}
-  min_version: 2026.6.0
+  min_version: 2026.12.0b2
 
 ################################################################################
 # Enable logging
@@ -118,6 +123,16 @@ binary_sensor:
     name: "Status"
     icon: mdi:network-pos
     disabled_by_default: true
+
+################################################################################
+# Build YAML recovery (keep API key backed up separately)
+################################################################################
+# An encrypted API needs its existing key to recover these files. Losing both
+# the source and key prevents API recovery. Remote packages/assets need backups.
+# Redaction regenerates YAML; comments and formatting are not retained.
+store_yaml:
+  include_secrets: false
+  allow_unencrypted: false
 
 ################################################################################
 # Text Sensors

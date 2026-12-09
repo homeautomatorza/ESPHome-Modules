@@ -41,6 +41,8 @@
 > These checks cover the board test configurations and that C3 hardware result;
 > they do not establish beta compatibility for every module or recipe.
 > The earlier recipe-wide checks were against ESPHome 2026.10.
+> Shared settings also store a redacted YAML recovery copy. Keep a separate
+> backup of the API key needed to retrieve it.
 > See the [changelog](CHANGELOG.md) for the changes and validation scope.
 
 

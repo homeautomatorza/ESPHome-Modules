@@ -1,5 +1,27 @@
 # Changelog
 
+## Stored YAML recovery — ESPHome 2026.12.0b2
+
+2026-12-09
+
+### Added
+
+- Shared settings revision `2026.0.1b` enables `store_yaml` for YAML recovery from a running device. It requires ESPHome `2026.12.0b2` and retains the framework's encrypted API.
+- Public defaults are `include_secrets: false` and `allow_unencrypted: false`. Recovered secret files contain keys that need their values restored. Redaction regenerates YAML, so comments and formatting are not retained.
+
+### Recovery and backups
+
+- Download with `esphome recover-yaml --device <device-address> --output recovered-config`, supplying the running device's API key when requested. Keep that key in a separate protected backup: losing both the source files and API key prevents recovery through the encrypted API.
+- `allow_unencrypted: true` permits a build without API encryption; it does not bypass encryption when an API key remains configured. Unencrypted API recovery is a deliberate lab policy that must be chosen beforehand, not a lost-key remedy for installed encrypted firmware.
+- Do not combine secret-bearing YAML storage with an unencrypted API. Remote packages and non-YAML assets need separate backups or sources. Review recovered files before sharing them.
+- With a device file that refers to another source tree by absolute path, recovered YAML may retain that reference. Adjust it before relying on a restore independent of the original tree.
+
+### Validation
+
+- Pascal successfully recovered YAML from a physical ESP32-C3 Super Mini and approved beta/dev use. Ten YAML files were recovered; all seven non-secret files matched their sources byte for byte.
+- That physical test used private `include_secrets: true` settings. The published redacted profile passes C3 configuration and redaction checks with synthetic credentials; physical recovery of this profile and a rebuild from recovered files remain pending.
+- No new firmware compilation, upload or device operation was performed by Alfred for this publication.
+
 ## ESPHome 2026.12.0b2 beta update
 
 2026-12-09
